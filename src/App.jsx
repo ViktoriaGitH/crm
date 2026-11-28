@@ -14,14 +14,23 @@ function useHash() {
 }
 export const go = (path) => { location.hash = '/' + path; };
 
+const THEMES = [['dark', 'Тъмна'], ['light', 'Светла'], ['cream', 'Крем']];
+function ThemePick({ theme, setTheme }) {
+  return (
+    <div className="theme-pick" role="radiogroup" aria-label="Тема">
+      {THEMES.map(([k, l]) => <button key={k} role="radio" aria-checked={theme === k} className={`sw sw-${k} ${theme === k ? 'on' : ''}`} onClick={() => setTheme(k)} title={l} aria-label={l} />)}
+    </div>
+  );
+}
+
 function useTheme() {
   const [t, setT] = useState(() => document.documentElement.dataset.theme || 'dark');
-  const toggle = () => {
-    const n = t === 'dark' ? 'light' : 'dark';
+  const set = (n) => {
     document.documentElement.dataset.theme = n;
     try { localStorage.setItem('crm-theme', n); } catch { /* ignore */ }
     setT(n);
   };
+  const toggle = (n) => set(typeof n === 'string' ? n : THEMES[(THEMES.findIndex(x => x[0] === t) + 1) % THEMES.length][0]);
   return [t, toggle];
 }
 
@@ -64,7 +73,7 @@ function Login({ theme, toggleTheme }) {
     <div className="login">
       <form className="login-card" onSubmit={submit}>
         <div className="row"><div className="brand grow"><Brand /></div>
-          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Смени темата"><Icon name={theme === 'dark' ? 'sun' : 'moon'} /></button></div>
+          <ThemePick theme={theme} setTheme={toggleTheme} /></div>
         <h1>{setup ? 'Създай админ акаунта' : 'Вход'}</h1>
         {setup && <p className="muted" style={{ margin: '-6px 0 0', fontSize: 14 }}>Първоначална настройка. Това ще е твоят акаунт с пълен достъп. После от „Екип“ създаваш сетъри и клоузъри.</p>}
         {setup && <label className="field">Твоето име<input className="input" value={name} onChange={e => setName(e.target.value)} required autoComplete="name" /></label>}
@@ -123,7 +132,6 @@ function Shell({ me, theme, toggleTheme }) {
   );
 
   const signOut = async () => { await db.signOut(); toast('Излезе успешно'); };
-  const themeLabel = theme === 'dark' ? 'Светла тема' : 'Тъмна тема';
 
   return (
     <div className="shell">
@@ -133,7 +141,7 @@ function Shell({ me, theme, toggleTheme }) {
         <div className="side-foot">
           <div className="me-card"><Av name={me.full_name} /><div className="grow"><b>{me.full_name}</b><span>{ROLE[me.role]}</span></div></div>
           <div className="row" style={{ gap: 6 }}>
-            <button className="btn ghost sm grow" onClick={toggleTheme}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />{themeLabel}</button>
+            <div className="grow"><ThemePick theme={theme} setTheme={toggleTheme} /></div>
             <button className="icon-btn" style={{ width: 32, height: 32 }} onClick={signOut} aria-label="Излез" title="Излез"><Icon name="out" size={16} /></button>
           </div>
         </div>
@@ -143,7 +151,7 @@ function Shell({ me, theme, toggleTheme }) {
         <header className="top">
           <div className="brand"><Brand /></div>
           <div className="top-right">
-            <button className="icon-btn" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}><Icon name={theme === 'dark' ? 'sun' : 'moon'} /></button>
+            <ThemePick theme={theme} setTheme={toggleTheme} />
             <button className="icon-btn" onClick={signOut} aria-label="Излез" title="Излез"><Icon name="out" /></button>
           </div>
         </header>

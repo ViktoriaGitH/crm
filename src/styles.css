@@ -414,3 +414,42 @@ textarea.input { resize: vertical; line-height: 1.5; }
 
 .day-pick { display: flex; align-items: center; gap: 4px; } .day-pick .input { width: auto; color-scheme: dark; } [data-theme="light"] .day-pick .input { color-scheme: light; }
 .day-sum { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+
+/* ---------- тема „Крем“: кафяво · крем · бебешко синьо ---------- */
+[data-theme="cream"] {
+  --bg: #F2E8DA; --bg2: #EADDC9; --surface: #FBF7F1; --surface2: #F5EDE1; --hover: #EFE4D4;
+  --border: #E2D3BE; --border2: #D3BFA4;
+  --text: #3B2418; --muted: #6F5747; --faint: #9C8676;
+  --accent: #8EC5FF; --accent-hi: #A5D1FF; --accent-soft: rgba(142, 197, 255, .26); --accent-text: #2F6DB5;
+  --on-accent: #3B2418; --shadow: 0 20px 50px rgba(59, 36, 24, .14); --focus: #5FA8F5;
+  --ok: #2F6DB5; --ok-bg: #E3EFFC;
+  --s-new: #6F5747; --s-new-bg: #EDE3D6;
+  --s-ans: #2F7A8C; --s-ans-bg: #DDEEF0;
+  --s-no: #B0701C; --s-no-bg: #F8E8CF;
+  --s-wrong: #8C7B6B; --s-wrong-bg: #EEE7DE;
+  --s-book: #2F6DB5; --s-book-bg: #DDEBFB;
+  --s-fu: #8A4F7D; --s-fu-bg: #F2E2EE;
+  --danger: #B4412F; --danger-bg: #F7E1DC;
+  --glow: 0 0 0 1px rgba(59, 36, 24, .14), 0 6px 18px rgba(95, 168, 245, .38), 0 0 30px rgba(142, 197, 255, .30);
+  --glow-hi: 0 0 0 1px rgba(59, 36, 24, .22), 0 8px 24px rgba(95, 168, 245, .5), 0 0 40px rgba(142, 197, 255, .42);
+  color-scheme: light;
+}
+[data-theme="cream"] .side, [data-theme="cream"] .top { background: #EFE3D2; }
+[data-theme="cream"] .logo-sales { text-shadow: none; }
+[data-theme="cream"] .logo-sales::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cfilter id='p' x='-5%25' y='-50%25' width='110%25' height='200%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='2.2'/%3E%3C/filter%3E%3Cg filter='url(%23p)' fill='none' stroke='%235FA8F5' stroke-linecap='round'%3E%3Cpath d='M3 9.5 C 40 6.5, 85 8.2, 120 7.4 S 175 6.2, 197 7.8' stroke-width='3.2' opacity='.95'/%3E%3Cpath d='M10 11.6 C 55 9.4, 110 10.6, 150 9.6 S 185 9.2, 192 10.4' stroke-width='1.6' opacity='.55'/%3E%3C/g%3E%3C/svg%3E"); filter: none; }
+[data-theme="cream"] * { scrollbar-color: rgba(59, 36, 24, .22) transparent; }
+[data-theme="cream"] *::-webkit-scrollbar-thumb { background: rgba(59, 36, 24, .2); }
+[data-theme="cream"] *::-webkit-scrollbar-thumb:hover { background: rgba(95, 168, 245, .6); }
+[data-theme="cream"] .input:focus { box-shadow: 0 0 0 4px rgba(142, 197, 255, .35); }
+[data-theme="cream"] .day-pick .input { color-scheme: light; }
+[data-theme="cream"] .k-wait { color: #2F6DB5; background: #DDEBFB; }
+[data-theme="cream"] .demo-banner { background: #E3EFFC; color: #3B2418; }
+
+/* избор на тема */
+.theme-pick { display: inline-flex; gap: 8px; align-items: center; padding: 4px; }
+.sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border2); cursor: pointer; padding: 0; transition: transform .15s, box-shadow .2s; }
+.sw:hover { transform: scale(1.1); }
+.sw.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+.sw-dark { background: linear-gradient(135deg, #0B0B0C 55%, #C6F432 55%); }
+.sw-light { background: linear-gradient(135deg, #FFFFFF 55%, #0B0B0C 55%); }
+.sw-cream { background: linear-gradient(135deg, #F2E8DA 40%, #3B2418 40% 70%, #8EC5FF 70%); }

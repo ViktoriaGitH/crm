@@ -456,3 +456,9 @@ textarea.input { resize: vertical; line-height: 1.5; }
 .col.st-dq_meeting { --st: #C2410C; } .board .col.st-dq_meeting .col-head b { color: var(--st); } [data-theme="cream"] .col.st-dq_meeting { --st: #9A3412; }
 .board { grid-auto-columns: minmax(96px, 1fr); }
 .k-name { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+
+.via-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.via { padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; text-align: center; }
+.via:hover { border-color: var(--border2); } .via.on { background: var(--accent); color: var(--on-accent); border-color: transparent; box-shadow: var(--glow); }
+.k-tag.via-webinar { color: var(--s-ans); border-color: currentColor; } .k-tag.via-setter { color: var(--s-fu); border-color: currentColor; }
+@media (max-width: 520px) { .via-pick { grid-template-columns: 1fr; } }

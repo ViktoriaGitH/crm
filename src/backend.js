@@ -44,7 +44,7 @@ function supabaseBackend() {
     imports: async () => check(await sb.from('imports').select('*').order('created_at', { ascending: false })),
 
     async leads({ view, me, importId, status, search, offset = 0, limit = 500 }) {
-      let q = sb.from('leads').select('id,full_name,phone,email,status,setter_id,closer_id,import_id,follow_up_at,call_at,lead_created_at,created_at,updated_at,source,outcome,package_id,sale_price,discount');
+      let q = sb.from('leads').select('id,full_name,phone,email,status,setter_id,closer_id,import_id,follow_up_at,call_at,lead_created_at,created_at,updated_at,source,outcome,package_id,sale_price,discount,booked_via');
       if (view === 'free') q = q.is('setter_id', null);
       if (view === 'mine') q = q.eq('setter_id', me.id);
       if (view === 'taken') q = q.not('setter_id', 'is', null);
@@ -196,7 +196,7 @@ function demoBackend() {
     async claim(id) { await wait(); const l = S.L.find(x => x.id === id); if (!l || l.setter_id) return false; l.setter_id = S.session; l.claimed_at = now(); log(id, 'claimed'); save(); return true; },
     async release(id) { await wait(); const l = S.L.find(x => x.id === id); if (!l || l.status === 'booked' || (l.setter_id !== S.session && me().role !== 'admin')) return false; l.setter_id = null; log(id, 'released'); save(); return true; },
     async reschedule(id, at) { const l = S.L.find(x => x.id === id); Object.assign(l, { call_at: new Date(at).toISOString(), outcome: 'rescheduled' }); log(id, 'rescheduled', { call_at: l.call_at }); save(); },
-    async bookManual(id, callAt, closerId) { const l = S.L.find(x => x.id === id); Object.assign(l, { status: 'booked', call_at: new Date(callAt).toISOString(), closer_id: closerId, follow_up_at: null, outcome: null, setter_id: l.setter_id || S.session }); log(id, 'booked', { call_at: l.call_at, closer_id: closerId }); save(); },
+    async bookManual(id, callAt, closerId) { const l = S.L.find(x => x.id === id); Object.assign(l, { status: 'booked', booked_via: l.booked_via || 'setter', call_at: new Date(callAt).toISOString(), closer_id: closerId, follow_up_at: null, outcome: null, setter_id: l.setter_id || S.session }); log(id, 'booked', { call_at: l.call_at, closer_id: closerId }); save(); },
     async assign(id, setterId) { const l = S.L.find(x => x.id === id); l.setter_id = setterId || null; log(id, 'assigned', { setter_id: setterId }); save(); },
     async update(id, patch) {
       await wait(); const l = S.L.find(x => x.id === id); const p = me();
@@ -263,6 +263,7 @@ function demoSales(L) {
       closed: C.length, not_closed: L.filter(l => l.outcome === 'not_closed').length, no_show: L.filter(l => l.outcome === 'no_show').length, rescheduled: L.filter(l => l.outcome === 'rescheduled').length, disqualified: L.filter(l => l.outcome === 'disqualified').length,
       gross: sum(C, l => l.sale_price), discount: sum(C, l => l.discount), net: sum(C, l => l.sale_price - l.discount) },
     by_package: by(C, 'package_id', (x, l) => { x.n = (x.n || 0) + 1; x.gross = (x.gross || 0) + +l.sale_price; x.discount = (x.discount || 0) + +l.discount; x.net = (x.net || 0) + l.sale_price - l.discount; }),
+    by_via: Object.values(L.filter(l => l.status === 'booked').reduce((a, l) => { const k = l.booked_via || 'unknown'; const x = (a[k] ||= { via: k, booked: 0, held: 0, no_show: 0, closed: 0, net: 0 }); x.booked++; if (['closed', 'not_closed', 'disqualified'].includes(l.outcome)) x.held++; if (l.outcome === 'no_show') x.no_show++; if (l.outcome === 'closed') { x.closed++; x.net += l.sale_price - l.discount; } return a; }, {})),
     closers: by(L.filter(l => l.status === 'booked'), 'closer_id', (x, l) => { x.booked = (x.booked || 0) + 1; if (l.outcome === 'closed') { x.closed = (x.closed || 0) + 1; x.net = (x.net || 0) + l.sale_price - l.discount; } if (l.outcome === 'no_show') x.no_show = (x.no_show || 0) + 1; })
   };
 }

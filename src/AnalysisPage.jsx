@@ -4,6 +4,7 @@ import { money, useToast } from './ui.jsx';
 import SalesPage from './SalesPage.jsx';
 
 const TABS = [['funnel', 'Фуния и конверсия'], ['team', 'Екип'], ['sales', 'Продажби и печалба']];
+const VIA = { webinar: 'Сам от уебинара', setter: 'От сетър', unknown: 'Не е отбелязано' };
 const pct = (a, b) => (b ? Math.round((a / b) * 100) + '%' : '—');
 
 export default function AnalysisPage() {
@@ -70,6 +71,13 @@ function Funnel({ st, imports }) {
           ))}
         </div>
         <span className="faint" style={{ fontSize: 13 }}>Сега: {+b.new || 0} нови · {+b.no_answer || 0} не вдигнали · {+b.wrong_number || 0} грешен номер · {+b.disqualified || 0} неквалифицирани от сетър · {+b.follow_up || 0} фолоу ъп · {+s.pending || 0} срещи чакат резултат{+s.disqualified ? ` · ${s.disqualified} неквалифицирани на среща` : ''}</span>
+      </div>
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="box"><p className="sec-t" style={{ margin: 0 }}>Откъде идват срещите</p></div>
+        <div className="box table-scroll"><table className="table compact"><thead><tr><th>Източник на срещата</th><th>Срещи</th><th>Не се яви</th><th>Проведени</th><th>Затворени</th><th>Close rate</th><th>Платено</th></tr></thead><tbody>
+          {(st.by_via || []).length === 0 ? <tr><td colSpan={7} className="faint">Още няма срещи.</td></tr> :
+            [...st.by_via].sort((a, b) => b.booked - a.booked).map(x => <tr key={x.via}><td>{VIA[x.via] || x.via}</td><td>{x.booked}</td><td>{x.no_show} ({pct(x.no_show, x.booked)})</td><td>{x.held}</td><td>{x.closed}</td><td>{pct(x.closed, x.held)}</td><td><b>{money(x.net)}</b></td></tr>)}
+        </tbody></table></div>
       </div>
       <div className="card">
         <div className="box"><p className="sec-t" style={{ margin: 0 }}>По уебинар / източник</p></div>

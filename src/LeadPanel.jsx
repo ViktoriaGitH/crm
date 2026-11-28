@@ -63,10 +63,22 @@ function Outcome({ lead, onSaved }) {
     catch (e) { toast(e.message, true); }
     setBusy(false);
   }
+  async function setVia(v) {
+    setBusy(true);
+    try { await db.update(lead.id, { booked_via: v }); toast(v === 'webinar' ? 'Дошла от уебинара' : 'Дошла от сетъра'); onSaved(); }
+    catch (e) { toast(e.message, true); }
+    setBusy(false);
+  }
   const pick = k => { setO(k); if (k !== 'closed' && k !== 'rescheduled') save(k); };
   return (
     <section>
-      <p className="sec-t">Резултат от срещата</p>
+      <p className="sec-t">Откъде дойде срещата?</p>
+      <div className="via-pick" role="radiogroup" aria-label="Откъде дойде срещата">
+        {[['webinar', 'Записа се сам от уебинара'], ['setter', 'Записана от сетър']].map(([k, l]) => (
+          <button key={k} role="radio" aria-checked={lead.booked_via === k} className={`via ${lead.booked_via === k ? 'on' : ''}`} disabled={busy} onClick={() => setVia(k)}>{l}</button>
+        ))}
+      </div>
+      <p className="sec-t" style={{ marginTop: 16 }}>Резултат от срещата</p>
       <div className="status-grid">
         {Object.entries(OUT).map(([k, l]) => (
           <button key={k} className={`status-btn out-${k} ${o === k ? 'on' : ''}`} style={{ background: 'var(--surface2)' }} disabled={busy} aria-pressed={o === k} onClick={() => pick(k)}><span className="dot" /><span>{l}</span></button>

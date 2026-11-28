@@ -171,6 +171,7 @@ export default function LeadsPage({ me, view, openId, onChanged }) {
                         <span className="k-contact">{maskPhone(r, me)}</span>
                         {(person || wait) && <div className="k-meta">{person ? <span className="k-av" title={person.full_name}>{initials2(person.full_name)}</span> : <span className="k-wait">чака {wait}</span>}</div>}
                         {when && <span className={`when ${relWhen(when).cls}`}>{st === 'follow_up' ? 'Обади се: ' : 'Среща: '}{relWhen(when).text}</span>}
+                        {view === 'calls' && r.booked_via && <span className={`k-tag via-${r.booked_via}`}>{r.booked_via === 'webinar' ? 'от уебинар' : 'от сетър'}</span>}
                         {r.outcome === 'no_show' && <span className="k-tag">не се яви</span>}
                         {r.outcome === 'rescheduled' && <span className="k-tag">пренасрочена</span>}
                         {r.outcome === 'closed' && <span className="k-money">{money(r.sale_price - (r.discount || 0))}{+r.discount ? <s> {money(r.sale_price)}</s> : null}</span>}

@@ -379,3 +379,7 @@ begin
 end $$;
 revoke execute on function public.reschedule_call(uuid, timestamptz) from public, anon;
 grant execute on function public.reschedule_call(uuid, timestamptz) to authenticated;
+
+-- откъде е дошла срещата: сам от уебинара или записана от сетър (book_manual слага 'setter'; клоузърът/админът може да смени)
+alter table public.leads add column if not exists booked_via text check (booked_via in ('webinar','setter'));
+-- (leads_guard пази booked_via заедно с другите полета за резултат; crm_stats връща by_via — пуснато като миграция booked_via)

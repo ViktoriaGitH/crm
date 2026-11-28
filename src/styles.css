@@ -453,3 +453,6 @@ textarea.input { resize: vertical; line-height: 1.5; }
 .sw-dark { background: linear-gradient(135deg, #0B0B0C 55%, #C6F432 55%); }
 .sw-light { background: linear-gradient(135deg, #FFFFFF 55%, #0B0B0C 55%); }
 .sw-cream { background: linear-gradient(135deg, #F2E8DA 40%, #3B2418 40% 70%, #8EC5FF 70%); }
+.col.st-dq_meeting { --st: #C2410C; } .board .col.st-dq_meeting .col-head b { color: var(--st); } [data-theme="cream"] .col.st-dq_meeting { --st: #9A3412; }
+.board { grid-auto-columns: minmax(96px, 1fr); }
+.k-name { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }

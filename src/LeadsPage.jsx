@@ -309,10 +309,10 @@ function NewLead({ onClose, onDone }) {
   );
 }
 
-const BOARD = ['new', 'answered', 'no_answer', 'wrong_number', 'disqualified', 'follow_up', 'booked', 'closed', 'not_closed'];
+const BOARD = ['new', 'answered', 'no_answer', 'wrong_number', 'disqualified', 'follow_up', 'booked', 'closed', 'not_closed', 'dq_meeting'];
 // записаните се разпределят според резултата от срещата
-const setterCol = r => r.status !== 'booked' ? r.status : r.outcome === 'disqualified' ? 'disqualified' : r.outcome === 'closed' ? 'closed' : (r.outcome === 'not_closed' || r.outcome === 'no_show') ? 'not_closed' : 'booked';
-const COL_LABEL = { booked: 'Записан', closed: 'Затворена', not_closed: 'Не затворена', disqualified: 'Неквалиф.' };
+const setterCol = r => r.status !== 'booked' ? r.status : r.outcome === 'disqualified' ? 'dq_meeting' : r.outcome === 'closed' ? 'closed' : (r.outcome === 'not_closed' || r.outcome === 'no_show') ? 'not_closed' : 'booked';
+const COL_LABEL = { booked: 'Записан', closed: 'Затворена', not_closed: 'Не затворена', disqualified: 'Неквалиф. (сетър)', dq_meeting: 'Неквалиф. (среща)' };
 const initials2 = n => String(n || '').split(/\s+/).map(w => (w.match(/\p{L}/u) || [''])[0]).join('').slice(0, 2).toUpperCase();
 function waited(t) {
   const h = (Date.now() - new Date(t)) / 36e5;
